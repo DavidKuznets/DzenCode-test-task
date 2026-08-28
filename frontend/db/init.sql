@@ -1,0 +1,22 @@
+CREATE TABLE orders (
+	id INT PRIMARY KEY AUTO_INCREMENT,
+	name VARCHAR(255) NOT NULL,
+	created_at DATE NOT NULL,
+	total_usd DECIMAL(12, 2) DEFAULT 0,
+	total_uah DECIMAL(12, 2) DEFAULT 0
+);
+
+CREATE TABLE products (
+	id INT PRIMARY KEY AUTO_INCREMENT,
+	order_id INT NOT NULL,
+	name VARCHAR(255) NOT NULL,
+	serial VARCHAR(64) NOT NULL,
+	type VARCHAR(100) NOT NULL,
+	status VARCHAR(64) NOT NULL,
+	condition_name VARCHAR(32) NOT NULL,
+	warranty_from DATE,
+	warranty_until DATE,
+	price_usd DECIMAL(12, 2) DEFAULT 0,
+	price_uah DECIMAL(12, 2) DEFAULT 0,
+	FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
+);
