@@ -5,14 +5,15 @@ export default function Navigation() {
     <aside className="sidebar">
       <div className="profile">
         <div className="profile__avatar">AK</div>
-        <button className="profile__settings" aria-label="Настройки">
-          ⚙
-        </button>
+        <NavLink className="profile__settings" to="/settings" aria-label="Настройки">⚙</NavLink>
       </div>
       <nav>
         {[
           ["/orders", "Приход"],
+          ["/groups", "Группы"],
           ["/products", "Продукты"],
+          ["/users", "Пользователи"],
+          ["/settings", "Настройки"],
         ].map(([to, label]) => (
           <NavLink
             key={to}

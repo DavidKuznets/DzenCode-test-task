@@ -22,3 +22,12 @@ export type Order = {
   totalUah: number;
   products: Product[];
 };
+
+export type User = {
+  id: number;
+  name: string;
+  email: string;
+  role: "Администратор" | "Менеджер" | "Кладовщик";
+  active: boolean;
+  initials: string;
+};
